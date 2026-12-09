@@ -47,7 +47,9 @@ Com a configuração padrão (8 plugins de API):
 
 Com **todos os 175 plugins habilitados** (mesma sessão, sem reiniciar o Discord):
 
-- Heap JS: **228 MB** (+37% a +60% dependendo da referência) → o custo real de memória está no **estado dos plugins**, não no núcleo do mod.
+- Heap JS: **228 MB** nessa medição. Esse número é **acúmulo de runtime da sessão** (mensagens, caches,
+  imagens já decodificadas), não custo dos plugins: ao medir com **processo novo**, o valor cai para
+  **131 MB** (ver Fase 2). Ou seja, a medição sem restart superestimava o custo em ~3×.
 - CPU ocioso: ainda ~0,1%; GC subiu para ~2,1% do tempo (mais alocação).
 
 **Conclusão do baseline:** o núcleo do Runcord não é gargalo de CPU no uso normal. Os alvos reais são
@@ -176,15 +178,90 @@ e remove alocações do caminho de render (menos GC).
 
 ---
 
+## Fase 2 — Memória real dos plugins (cold start)
+
+Método: `bench/measure-plugin-heap.mjs` reinicia o Discord para cada conjunto, espera 20 s de carga,
+força GC duas vezes via CDP e lê `JSHeapUsedSize`. Ou seja, mede memória **retida**, não lixo acumulado.
+
+| Configuração | Heap | Nós no DOM |
+|---|---:|---:|
+| Baseline (8 plugins de API) | 112,9 MB | 3.331 |
+| 29 primeiros plugins (A–C) | 124,1 MB | 3.814 |
+| 15 primeiros | 123,4 MB | 3.775 |
+| 14 seguintes | 112,5 MB | 3.351 |
+| **Todos os 167 plugins** | **131,0 MB** | 4.043 |
+| Todos, após correção do BetterSettings | **123,7 MB** | 3.873 |
+
+**Custo real dos plugins: +10,8 MB para 167 plugins (+9,6%)**, não os +86 MB vistos na sessão longa.
+
+### Hotspot encontrado: `BetterSettings.eagerLoad`
+
+| BetterSettings | Heap | Nós |
+|---|---:|---:|
+| `eagerLoad: true` (padrão antigo) | 121,7 MB | 3.636 |
+| `eagerLoad: false` | 112,6 MB | 3.345 |
+
+A opção carrega antecipadamente o índice inteiro de Configurações (e os chunks de todas as seções) no
+startup. Custo: **+9,1 MB e +291 nós de DOM**, para economizar apenas o atraso da primeira abertura do
+menu. **Correção aplicada:** padrão agora é `false` (comportamento nativo do Discord). Continua ajustável
+em Configurações → BetterSettings → "Removes the loading delay…".
+
+### Caches “ilimitados” verificados
+
+- `messageLogger`: histórico fica em IndexedDB, não no heap → sem vazamento.
+- `messageLinkEmbeds`, `whoReacted`, `previewMessage`: crescem só com ação explícita do usuário e são
+  pequenos; não há evidência de consumo relevante no uso normal. **Nenhum limite foi adicionado** para
+  não mudar comportamento sem ganho medido.
+
+## Fase 2b — Lazy loading de plugins desabilitados: medido e **rejeitado**
+
+| Medição | Valor |
+|---|---:|
+| Parse do bundle inteiro do renderer | 22,6 ms |
+| Parte de plugins (60,1% do código-fonte) | ≈ 13,6 ms |
+| Startup total (`DOMContentLoaded`) | ~980 ms |
+
+Ganho máximo teórico: **~1,4% do startup**, ao custo de transformar o carregamento em assíncrono, o que
+pode quebrar a aplicação de patches (que precisa acontecer cedo) e a lista de plugins. Relação
+ganho/risco desfavorável → **não implementado**, por decisão baseada em medição.
+
+## Fase 2c — Rust/WASM no pipeline de imagens: medido e **rejeitado**
+
+Alvo: `fakeNitro` (APNG → GIF), o único caminho com processamento em lote de verdade.
+Medição **real** no renderer (stickers APNG públicos do Discord, 320×320, 11–50 quadros, `size=160`):
+
+| Sticker | Quadros | Tempo real |
+|---|---:|---:|
+| Cheerful Choco – Sing | 12 | 49–113 ms |
+| Cheerful Choco – On My Way | 11 | 43–78 ms |
+| Cheerful Choco – Wave | 25 | 76–130 ms |
+| Wumpus Beyond – Cursed | 50 | 363–391 ms |
+
+≈ **7–8 ms por quadro**. Custo de CRC32 (JS) medido no mesmo pipeline: **2,7 ms por MB**.
+
+Um kernel WASM pode dar 2–4× em `quantize`/`applyPalette`, ou seja **economizar ~50–250 ms por sticker
+enviado**, uma vez por envio, num plugin **desligado por padrão**. Contra: um segundo algoritmo para
+manter, um artefato `.wasm` no build e risco de divergência visual no GIF. Pela regra do projeto
+(“nenhuma migração sem ganho comprovado”), **nenhum port Rust/WASM foi habilitado**.
+
+> Observação: a primeira versão do microbenchmark usou uma imagem sintética com ~25 mil cores distintas e
+> acusou 3,2 s/quadro. Isso era artefato do teste (o `quantize` do gifenc é O(bins²)); arte real de sticker
+> tem poucas cores e custa ~7 ms/quadro. O benchmark de cores (`bench/image-bins-bench.cjs`) documenta a curva.
+
+---
+
 ## Próximos passos (maiores ganhos, exigem decisão)
 
-1. **Memória dos plugins (+37% a +60% com tudo ligado).** Medir por grupo de plugins e adicionar
-   limites/LRU onde o cache é ilimitado (ex.: `messageLogger`). Isso muda comportamento de retenção,
-   então precisa de aprovação.
-2. **Carregamento lazy de plugins desabilitados.** Hoje os 173 módulos são importados no startup,
-   mesmo desligados. É o maior ganho de startup, mas é uma mudança estrutural.
-3. **Rust via WASM para operações em lote** (APNG/GIF: CRC32, parsing de chunks, quantização de
-   pixels) com fallback em JS. Aí o tamanho da entrada justifica a travessia.
+1. ~~Memória dos plugins~~ **Feito:** 131,0 → 123,7 MB com todos os plugins; hotspot isolado e corrigido.
+2. ~~Lazy loading de plugins desabilitados~~ **Avaliado:** ~13,6 ms de 980 ms (1,4%); rejeitado por risco.
+3. ~~Rust/WASM no pipeline de imagens~~ **Avaliado:** 43–391 ms por sticker, plugin off por padrão; rejeitado.
+
+O que sobra, se o objetivo for cortar mais:
+
+- **Estado de runtime da sessão** (o que fazia o heap chegar a 228 MB): é cache do próprio Discord +
+  plugins ativos. Limitar isso muda retenção/UX e precisa de aprovação caso a caso.
+- **Patcher** (varredura de módulos do Discord no boot): candidato real de startup, mas exige medição
+  própria antes de qualquer mudança e tem alto risco de compatibilidade.
 
 ---
 
@@ -193,6 +270,8 @@ e remove alocações do caminho de render (menos GC).
 - `src/utils/css.ts` — `classNameFactory`, `classNameToSelector`
 - `src/utils/text.ts` — `wordsFromCamel`, `wordsFromPascal`, `formatDuration`
 - `src/utils/misc.ts` — `classes`
+- `src/plugins/betterSettings/index.tsx` — `eagerLoad` padrão `false`
 - `scripts/build/buildWeb.mjs` — corrigido caminho do CSS do userscript
-- `bench/` — harness de baseline, teste diferencial, profiler do renderer e driver do fast-anything
+- `bench/` — harness de baseline, teste diferencial, profiler do renderer, medição de heap por plugin,
+  medição do pipeline de imagens e driver do fast-anything
 - `.oxlintrc.json` — `bench/` fora do lint (scripts de desenvolvimento)

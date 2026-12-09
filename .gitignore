@@ -29,4 +29,6 @@ ExtensionCache/
 # Ferramentas de profiling (geradas localmente)
 .fast
 bench/out
-bench/*.cjs
+bench/util-bench.cjs
+bench/correctness.cjs
+bench/stickers
