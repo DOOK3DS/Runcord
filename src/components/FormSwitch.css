@@ -1,11 +1,10 @@
-.vc-form-switch-wrapper {
-    margin-bottom: 20px;
-    cursor: pointer;
-}
-
 .vc-form-switch {
     display: flex;
+    align-items: flex-start;
     width: 100%;
+    padding-top: 10px;
+    padding-bottom: 4px;
+    gap: 12px;
 
     > :last-child {
         margin-left: auto;
@@ -21,14 +20,24 @@
 .vc-form-switch-text {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 8px;
-}
-
-.vc-form-switch-border {
-    margin-top: 20px;
+    justify-content: flex-start;
+    gap: 4px;
 }
 
 .vc-form-switch-description {
     color: var(--text-subtle);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.vc-form-switch-border {
+    height: 1px;
+    background: var(--background-modifier-border);
+    border: none;
+    margin: 8px 0 0 0;
+}
+
+.vc-form-switch-wrapper {
+    margin-bottom: 0;
+    cursor: pointer;
 }
