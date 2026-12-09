@@ -24,7 +24,27 @@ The cutest Discord client mod
 
 ## Installing / Uninstalling
 
-Visit https://runcord.dev/download
+Visit https://runcord.dev/download for the web extension.
+
+### Desktop Installation
+
+For Discord Desktop (Electron), use the installer:
+
+```bash
+pnpm setup
+```
+
+Or run manually:
+
+```bash
+# Install
+node install.js
+
+# Uninstall
+node install.js --uninstall
+```
+
+See [INSTALL.md](INSTALL.md) for detailed instructions.
 
 ## Join our Support/Community Server
 
