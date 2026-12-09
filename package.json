@@ -3,15 +3,15 @@
     "version": "1.15.22",
     "private": "true",
     "description": "The cutest Discord client mod",
-    "homepage": "https://github.com/RuncordDev/Runcord#readme",
+    "homepage": "https://github.com/DOOK3DS/Runcord#readme",
     "bugs": {
-        "url": "https://github.com/RuncordDev/Runcord/issues"
+        "url": "https://github.com/DOOK3DS/Runcord/issues"
     },
     "license": "GPL-3.0-or-later",
-    "author": "RuncordDev",
+    "author": "DOOK3DS",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/RuncordDev/Runcord.git"
+        "url": "git+https://github.com/DOOK3DS/Runcord.git"
     },
     "scripts": {
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
