@@ -86,10 +86,9 @@ Additionally, make sure not to post screenshots with Runcord in a server where y
 
 </details>
 
-## Performance Core
+![Startup Timings: Performance Core metrics](img/Startup-Timings.png)
 
-![Performance Core - Detailed dashboard](img/Performance%20Core.png)
-![Performance Core - Cache metrics](img/Startup-Timings.png)
+## Performance Core
 
 Runcord includes a native Rust-based Performance Core that provides real-time monitoring and adaptive optimization:
 
