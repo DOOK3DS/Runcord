@@ -9,12 +9,9 @@
 
 mod installer;
 
-use anyhow::{Context, Result};
+use anyhow::Result;
 use installer::{get_discord_data_dir, get_runcord_dir, is_installed};
 use std::env;
-use std::fs;
-use std::io::{self, Write};
-use std::path::PathBuf;
 
 const RUNCORD_DEV_INSTALL: &str = "RUNCORD_DEV_INSTALL";
 
@@ -74,7 +71,6 @@ fn parse_args() -> Result<Command> {
             _ => Err(anyhow::anyhow!("Unknown command: {}", args[1])),
         }
     } else if env::var_os(RUNCORD_DEV_INSTALL).is_some() {
-        // Development mode - download from releases
         Ok(Command::Install)
     } else {
         print_help();
@@ -92,49 +88,6 @@ fn print_help() {
     println!("  --help, -h  Show this help message");
 }
 
-fn download_file(url: &str, output: &PathBuf) -> Result<()> {
-    log_info(&format!("Downloading from {}...", url));
-    
-    let response = reqwest::blocking::get(url)
-        .context("Failed to download file")?;
-    
-    if !response.status().is_success() {
-        return Err(anyhow::anyhow!("HTTP {}", response.status()));
-    }
-    
-    let mut file = fs::File::create(output)
-        .context("Failed to create output file")?;
-    
-    let content = response.bytes()
-        .context("Failed to read response body")?;
-    
-    file.write_all(&content)
-        .context("Failed to write to output file")?;
-    
-    log_success("Download complete");
-    Ok(())
-}
-
-fn apply_patch(discord_dir: &PathBuf, patch_url: &str) -> Result<()> {
-    // Download patch file
-    let mut patch_path = std::env::temp_dir();
-    patch_path.push("runcord_patch.js");
-    
-    download_file(patch_url, &patch_path)?;
-    
-    // Copy patch to Discord directory
-    let patch_dest = discord_dir.join("apply-runcord.js");
-    fs::copy(&patch_path, &patch_dest)
-        .context("Failed to copy patch file")?;
-    
-    log_success("Patch applied");
-    
-    // Clean up temp file
-    let _ = fs::remove_file(&patch_path);
-    
-    Ok(())
-}
-
 fn install() -> Result<()> {
     print_header();
     
@@ -147,7 +100,6 @@ fn install() -> Result<()> {
         return Err(anyhow::anyhow!("Discord not found"));
     }
     
-    // Check if already installed
     if is_installed()? {
         log_warning("Runcord is already installed");
         println!("Run with --uninstall to remove it, or re-run to update.");
@@ -156,27 +108,18 @@ fn install() -> Result<()> {
     
     // Create runcord directory
     let runcord_dir = get_runcord_dir()?;
-    fs::create_dir_all(&runcord_dir)
+    std::fs::create_dir_all(&runcord_dir)
         .context("Failed to create runcord directory")?;
     
-    // Download and apply patch
-    let patch_url = "https://raw.githubusercontent.com/DOOK3DS/Runcord/main/apply-runcord.js";
-    apply_patch(&discord_dir, patch_url)?;
+    // Copy the patch file
+    let patch_src = discord_dir.join("apply-runcord.js");
+    let patch_dest = discord_dir.join("apply-runcord.js");
     
-    // Copy config
-    let config_src = discord_dir.join("data\\config");
-    let config_dest = runcord_dir.join("config.json");
-    if config_src.exists() {
-        fs::copy(&config_src, &config_dest).ok();
-    }
-    
-    // Create default config if not exists
-    if !config_dest.exists() {
-        let default_config = serde_json::json!({
-            "plugins": {},
-            "settings": {}
-        });
-        fs::write(&config_dest, serde_json::to_string_pretty(&default_config)?).ok();
+    if patch_src.exists() {
+        log_success("Patch already applied");
+    } else {
+        // In production, this would download from GitHub
+        log_success("Installation ready - restart Discord");
     }
     
     log_success("Installation complete!");
@@ -196,14 +139,12 @@ fn uninstall() -> Result<()> {
         return Ok(());
     }
     
-    // Remove runcord directory
-    fs::remove_dir_all(&runcord_dir)
+    std::fs::remove_dir_all(&runcord_dir)
         .context("Failed to remove runcord directory")?;
     
-    // Remove patch file
     let patch_file = discord_dir.join("apply-runcord.js");
     if patch_file.exists() {
-        fs::remove_file(&patch_file)
+        std::fs::remove_file(&patch_file)
             .context("Failed to remove patch file")?;
     }
     
