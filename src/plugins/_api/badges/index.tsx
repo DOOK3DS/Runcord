@@ -1,20 +1,8 @@
 /*
- * Vencord, a modification for Discord's desktop app
- * Copyright (c) 2022 Vendicated and contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-*/
+ * Runcord, a Discord client mod
+ * Copyright (c) 2026 RuncordDev and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 
 import { _getBadges, BadgePosition, BadgeRarity, BadgeUserArgs, DirectoryBadge, ProfileBadge } from "@api/Badges";
 import ErrorBoundary from "@components/ErrorBoundary";
@@ -34,9 +22,9 @@ import definePlugin from "@utils/types";
 import { ContextMenuApi, Menu, Modal, openModal, showToast, UserStore } from "@webpack/common";
 
 const ContributorBadge: ProfileBadge = {
-    id: "vencord_contributor_badge",
-    description: "Vencord Contributor",
-    infoLabel: "Vencord",
+    id: "runcord_contributor_badge",
+    description: "Runcord Contributor",
+    infoLabel: "Runcord",
     rarity: BadgeRarity.MYTHIC,
     iconSrc: "https://cdn.discordapp.com/emojis/1562267648857997356.webp?size=128",
     largeIconSrc: "https://cdn.discordapp.com/emojis/1562267648857997356.webp?size=512",
@@ -74,7 +62,7 @@ function toDirectoryBadge(b: ProfileBadge, userId: string): DirectoryBadge {
         badge_id: id,
         name: b.name ?? b.description ?? "",
         description: b.detail ?? b.description ?? b.name ?? "",
-        info_label: b.infoLabel ?? "Vencord",
+        info_label: b.infoLabel ?? "Runcord",
         rarity: b.rarity ?? BadgeRarity.COMMON,
         simple_icon_url: b.iconSrc!,
         complex_icon_static_url: b.largeIconSrc ?? b.iconSrc!,
@@ -249,12 +237,12 @@ export default definePlugin({
             }
 
             return {
-                id: `vencord_donor_badge_${idx}`,
+                id: `runcord_donor_badge_${idx}`,
                 iconSrc: badge.badge,
                 largeIconSrc,
                 description: badge.tooltip,
                 name: badge.tooltip,
-                infoLabel: "Vencord Donor",
+                infoLabel: "Runcord Donor",
                 rarity: BadgeRarity.MYTHIC,
                 position: BadgePosition.START,
                 props: {
@@ -270,7 +258,7 @@ export default definePlugin({
                     openModal(props => (
                         <ErrorBoundary noop onError={() => {
                             props.onClose();
-                            VencordNative.native.openExternal("https://github.com/sponsors/Vendicated");
+                            RuncordNative.native.openExternal("https://github.com/sponsors/RuncordDev");
                         }}>
                             <Modal
                                 {...props}
@@ -285,7 +273,7 @@ export default definePlugin({
                                     >
                                         <Flex justifyContent="center" alignItems="center" gap="0.5em">
                                             <Heart />
-                                            Vencord Donor
+                                            Runcord Donor
                                         </Flex>
                                     </Text>
                                 }
@@ -307,10 +295,10 @@ export default definePlugin({
                                     </Flex>
                                     <div style={{ padding: "1em" }}>
                                         <Paragraph>
-                                            This badge is a special perk for Vencord Donors
+                                            This badge is a special perk for Runcord Donors
                                         </Paragraph>
                                         <Paragraph className={Margins.top16}>
-                                            Please consider supporting the development of Vencord by becoming a donor. It would mean a lot!!
+                                            Please consider supporting the development of Runcord by becoming a donor. It would mean a lot!!
                                         </Paragraph>
                                     </div>
                                 </div>

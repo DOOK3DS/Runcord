@@ -1,14 +1,14 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Heading } from "@components/Heading";
 import { Button, Divider, ErrorBoundary, Flex, FormSwitch, Paragraph } from "@components/index";
+import { RenderModalProps, User } from "@runcord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { saveFile } from "@utils/web";
-import { RenderModalProps, User } from "@vencord/discord-types";
 import { extractAndLoadChunksLazy } from "@webpack";
 import { ColorPicker, DisplayProfileUtils, IconUtils, Modal, NavigationRouter, openModalLazy, Select, showToast, TabBar, TextInput, useEffect, useLayoutEffect, useRef, useState } from "@webpack/common";
 

@@ -1,23 +1,11 @@
 #!/usr/bin/node
 /*
- * Runcord, a modification for Discord's desktop app
- * Copyright (c) 2022 RuncordDev and contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * Runcord, a Discord client mod
+ * Copyright (c) 2026 RuncordDev and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
- // @ts-check
+// @ts-check
 
 import { readFileSync } from "fs";
 import { appendFile, mkdir, readdir, readFile, rm, writeFile } from "fs/promises";
@@ -85,8 +73,8 @@ const buildConfigs = [
             js: readFileSync("browser/userscript.meta.js", "utf-8").replace("%version%", `${VERSION}.${new Date().getTime()}`)
         },
         footer: {
-            // UserScripts get wrapped in an iife, so define Runcord prop on window that returns our local
-            js: "Object.defineProperty(unsafeWindow,'Runcord',{get:()=>Runcord});"
+            // UserScripts get wrapped in an iife, so define Vencord prop on window that returns our local
+            js: "Object.defineProperty(unsafeWindow,'Vencord',{get:()=>Runcord});"
         }
     }
 ];
@@ -120,7 +108,7 @@ async function loadDir(dir, outDir) {
 
 /**
   * @type {(target: string, files: string[]) => Promise<void>}
-  */
+ */
 async function buildExtension(target, files) {
     const entries = {
         "dist/Runcord.js": await readFile("dist/extension.js"),
@@ -138,7 +126,7 @@ async function buildExtension(target, files) {
                 f.startsWith("manifest") ? "manifest.json" : f,
                 content
             ];
-        }))
+        })))
     };
 
     await rm(join("dist", target), { recursive: true, force: true });
@@ -152,7 +140,7 @@ async function buildExtension(target, files) {
     console.info("Unpacked Extension written to dist/" + target);
 }
 
-const appendCssRuntime = readFile("dist/Runcord.user.css", "utf-8").then(content => {
+const appendCssRuntime = readFile("dist/Vencord.user.css", "utf-8").then(content => {
     const cssRuntime = `unsafeWindow._rcUserScriptRendererCss=\`${content.replaceAll("`", "\\`")}\``;
 
     return appendFile("dist/Runcord.user.js", cssRuntime);

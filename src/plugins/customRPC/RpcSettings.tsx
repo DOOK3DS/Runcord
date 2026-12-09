@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -15,10 +15,10 @@ import { Heading } from "@components/Heading";
 import { PlusIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
 import { resolveError } from "@components/settings/tabs/plugins/components/Common";
+import { ActivityType } from "@runcord/discord-types/enums";
 import { debounce } from "@shared/debounce";
 import { classNameFactory } from "@utils/css";
 import { confirmAction } from "@utils/discord";
-import { ActivityType } from "@vencord/discord-types/enums";
 import { Select, TextInput, useState } from "@webpack/common";
 
 import CustomRPCPlugin, { ActivityConfig, ActivityPreview, RpcProfile, selectedProfile, selectProfile, setRpc, settings, TimestampMode } from ".";

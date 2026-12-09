@@ -1,14 +1,14 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
+import { MediaEngineConnection } from "@runcord/discord-types";
 import { Devs } from "@utils/constants";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
-import { MediaEngineConnection } from "@vencord/discord-types";
 
 const logger = new Logger("WebScreenShareFixes");
 

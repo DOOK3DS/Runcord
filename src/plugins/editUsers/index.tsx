@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,9 +8,9 @@ import "./styles.css";
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { ErrorBoundary, PencilIcon } from "@components/index";
+import { Channel, DisplayProfile, Message, ReferencedMessage, User } from "@runcord/discord-types";
 import { Devs } from "@utils/constants";
 import definePlugin, { StartAt } from "@utils/types";
-import { Channel, DisplayProfile, Message, ReferencedMessage, User } from "@vencord/discord-types";
 import { Menu, React, useEffect, useMemo } from "@webpack/common";
 
 import {

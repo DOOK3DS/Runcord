@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * Runcord, a Discord client mod
+ * Copyright (c) 2026 RuncordDev and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -15,7 +15,7 @@ import { Select } from "@webpack/common";
 export function WindowsMaterialSettings() {
     const settings = useSettings(["windowsMaterial"]);
 
-    if (!IS_WINDOWS || IS_WEB || !VencordNative.native.supportsWindowsMaterial()) return null;
+    if (!IS_WINDOWS || IS_WEB || !RuncordNative.native.supportsWindowsMaterial()) return null;
 
     return (
         <ErrorBoundary noop>

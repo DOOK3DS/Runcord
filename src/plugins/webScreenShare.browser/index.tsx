@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,11 +12,11 @@ import {
     Paragraph,
     Span,
 } from "@components/index";
+import { ApplicationStreamingSettingsStore, GoLiveQuality, GoLiveSourceOptions, MediaEngine, VideoSize, WebRTCConnection } from "@runcord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
-import { ApplicationStreamingSettingsStore, GoLiveQuality, GoLiveSourceOptions, MediaEngine, VideoSize, WebRTCConnection } from "@vencord/discord-types";
 import { findStoreLazy } from "@webpack";
 import { Checkbox, closeModal, FluxDispatcher, Modal, openModal, useState } from "@webpack/common";
 

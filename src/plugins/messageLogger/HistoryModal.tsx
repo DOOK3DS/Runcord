@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,9 +7,9 @@
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Margins } from "@components/margins";
 import { TooltipContainer } from "@components/TooltipContainer";
+import { RenderModalProps } from "@runcord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { classes } from "@utils/misc";
-import { RenderModalProps } from "@vencord/discord-types";
 import { findCssClassesLazy } from "@webpack";
 import { Modal, openModal, TabBar, Timestamp, useState } from "@webpack/common";
 

@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,11 +10,11 @@ import { Heading } from "@components/Heading";
 import { LinkIcon, TopRightArrow } from "@components/Icons";
 import { Margins } from "@components/margins";
 import { Span } from "@components/Span";
+import { Guild, GuildSticker, Sticker, StickerItem } from "@runcord/discord-types";
+import { StickerFormatType } from "@runcord/discord-types/enums";
 import { classNameFactory } from "@utils/css";
 import { copyWithToast, getGuildAcronym } from "@utils/discord";
 import { useForceUpdater } from "@utils/react";
-import { Guild, GuildSticker, Sticker, StickerItem } from "@vencord/discord-types";
-import { StickerFormatType } from "@vencord/discord-types/enums";
 import { DefaultExtractAndLoadChunksRegex, extractAndLoadChunksLazy, findComponentByCodeLazy } from "@webpack";
 import { AuthenticationStore, Clickable, Constants, FluxDispatcher, GuildStore, IconUtils, Menu, Modal, openModalLazy, PermissionsBits, PermissionStore, React, RestAPI, showToast, StickersStore, Tooltip, useMemo, UserStore, useState } from "@webpack/common";
 
@@ -274,7 +274,7 @@ export function buildStickerLinkItems(sticker: StickerItem, ParentComponent = Me
                 label="Open Sticker Link"
                 leadingAccessory={{ type: "icon", icon: LinkIcon }}
                 trailingIndicator={{ type: "icon", icon: TopRightArrow }}
-                action={() => VencordNative.native.openExternal(formatStickerURL(sticker, 512))}
+                action={() => RuncordNative.native.openExternal(formatStickerURL(sticker, 512))}
             />
         </ParentComponent>
     );

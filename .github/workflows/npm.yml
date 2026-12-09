@@ -10,7 +10,7 @@ permissions:
 
 jobs:
     npm:
-        if: github.repository == 'Vendicated/Vencord'
+        if: github.repository == 'RuncordDev/Runcord'
         runs-on: ubuntu-latest
 
         steps:
@@ -31,7 +31,7 @@ jobs:
             - name: Run Tests
               run: pnpm test
 
-            - name: Build Vencord Types
+            - name: Build Runcord Types
               run: pnpm generateTypes
 
             - name: Publish NPM Packages

@@ -16,9 +16,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { CommandArgument, CommandContext, CommandOption } from "@runcord/discord-types";
 import { Logger } from "@utils/Logger";
 import { makeCodeblock } from "@utils/text";
-import { CommandArgument, CommandContext, CommandOption } from "@vencord/discord-types";
 
 import { sendBotMessage } from "./commandHelpers";
 import { ApplicationCommandInputType, ApplicationCommandOptionType, ApplicationCommandType, RuncordCommand } from "./types";
@@ -98,3 +98,99 @@ export const _handleCommand = function (cmd: RuncordCommand, args: CommandArgume
 export function prepareOption<O extends CommandOption | RuncordCommand>(opt: O): O {
     opt.displayName ||= opt.name;
     opt.displayDescription ||= opt.description;
+    opt.options?.forEach((opt, i, opts) => {
+        // See comment above Placeholders
+        if (opt === OptPlaceholder) opts[i] = OptionalMessageOption;
+        else if (opt === ReqPlaceholder) opts[i] = RequiredMessageOption;
+        opt.choices?.forEach(x => x.displayName ||= x.name);
+
+        prepareOption(opts[i]);
+    });
+    return opt;
+}
+
+const isSubCommandParent = (cmd: RuncordCommand) => cmd.options?.[0]?.type === ApplicationCommandOptionType.SUB_COMMAND;
+const getSubCommandName = (cmd: RuncordCommand, option: CommandOption) => `${cmd.name} ${option.name}`;
+
+// Yes, Discord registers individual commands for each subcommand
+function registerSubCommands(cmd: RuncordCommand, plugin: string) {
+    cmd.options?.forEach(o => {
+        if (o.type !== ApplicationCommandOptionType.SUB_COMMAND)
+            throw new Error("When specifying sub-command options, all options must be sub-commands.");
+
+        const subCmd = {
+            ...cmd,
+            ...o,
+            options: o.options !== undefined ? o.options : undefined,
+            type: ApplicationCommandType.CHAT_INPUT,
+            id: `${o.name}-${cmd.id}`,
+            name: getSubCommandName(cmd, o),
+            displayName: getSubCommandName(cmd, o),
+            subCommandPath: [{
+                name: o.name,
+                type: o.type,
+                displayName: o.name
+            }],
+            rootCommand: cmd
+        };
+        registerCommand(subCmd, plugin);
+    });
+}
+
+function unregisterSubCommands(cmd: RuncordCommand): boolean {
+    const results = BUILT_IN
+        .filter(c => c.rootCommand === cmd)
+        .map(c => unregisterCommand(c.name));
+
+    return results.length > 0 && results.every(x => x);
+}
+
+export function registerCommand<C extends RuncordCommand>(command: C, plugin: string) {
+    if (!BUILT_IN) {
+        console.warn(
+            "[CommandsAPI]",
+            `Not registering ${command.name} as the CommandsAPI hasn't been initialised.`,
+            "Please restart to use commands"
+        );
+        return;
+    }
+
+    if (BUILT_IN.some(c => c.name === command.name))
+        throw new Error(`Command '${command.name}' already exists.`);
+
+    command.isRuncordCommand = true;
+    command.untranslatedName ??= command.name;
+    command.untranslatedDescription ??= command.description;
+    command.id ??= `-${idCounter++}`;
+    command.applicationId ??= "-1"; // BUILT_IN;
+    command.type ??= ApplicationCommandType.CHAT_INPUT;
+    command.inputType ??= ApplicationCommandInputType.BUILT_IN_TEXT;
+    command.plugin ||= plugin;
+
+    prepareOption(command);
+    commands[command.name] = command;
+
+    if (isSubCommandParent(command)) {
+        registerSubCommands(command, plugin);
+        return;
+    }
+
+    BUILT_IN.push(command);
+}
+
+export function unregisterCommand(name: string, isSubCommands = false) {
+    const cmd = commands[name];
+    if (cmd && isSubCommandParent(cmd)) {
+        delete commands[name];
+        return unregisterSubCommands(cmd);
+    }
+
+    const idx = BUILT_IN.findIndex(c => c.name === name);
+    if (idx === -1)
+        return false;
+
+    BUILT_IN.splice(idx, 1);
+    delete commands[name];
+
+    return true;
+}

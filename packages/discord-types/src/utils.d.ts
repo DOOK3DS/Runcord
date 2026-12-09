@@ -463,7 +463,7 @@ export type NoticeColors = Record<NoticeColorKey, string>;
 
 export interface Notice {
     id: string;
-    /** This is always "VencordNotice" */
+    /** This is always "RuncordNotice" */
     type: string;
     message: ReactNode;
     /** import NoticeColors from the Notices API */

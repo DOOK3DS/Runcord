@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -179,8 +179,8 @@ export default definePlugin({
             const { key, props } = item;
             if (!props) continue;
 
-            if (key === "vencord_plugins" || key === "vencord_themes") {
-                const children = key === "vencord_plugins"
+            if (key === "runcord_plugins" || key === "runcord_themes") {
+                const children = key === "runcord_plugins"
                     ? buildPluginMenuEntries()
                     : buildThemeMenuEntries();
 

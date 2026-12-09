@@ -17,12 +17,12 @@
  */
 
 import { Settings, SettingsStore } from "@api/Settings";
+import { ThemeStore } from "@runcord/discord-types";
 import { createAndAppendStyle } from "@utils/css";
 import { isNonNullish } from "@utils/guards";
-import { ThemeStore } from "@vencord/discord-types";
 import { PopoutWindowStore } from "@webpack/common";
 
-import { userStyleRootNode, runcordRootNode } from "./Styles";
+import { runcordRootNode,userStyleRootNode } from "./Styles";
 
 let style: HTMLStyleElement;
 let themesStyle: HTMLStyleElement;

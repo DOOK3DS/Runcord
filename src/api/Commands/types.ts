@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Command } from "@vencord/discord-types";
-export { ApplicationCommandInputType, ApplicationCommandOptionType, ApplicationCommandType } from "@vencord/discord-types/enums";
+import { Command } from "@runcord/discord-types";
+export { ApplicationCommandInputType, ApplicationCommandOptionType, ApplicationCommandType } from "@runcord/discord-types/enums";
 
 export interface RuncordCommand extends Command {
     isRuncordCommand?: boolean;
+    isVencordCommand?: boolean;
     rootCommand?: RuncordCommand;
 }
 

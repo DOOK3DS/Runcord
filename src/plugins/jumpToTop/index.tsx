@@ -1,15 +1,15 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import ErrorBoundary from "@components/ErrorBoundary";
 import { UpArrowIcon } from "@components/Icons";
+import type { Channel } from "@runcord/discord-types";
 import { Devs } from "@utils/constants";
 import { getIntlMessage } from "@utils/discord";
 import definePlugin from "@utils/types";
-import type { Channel } from "@vencord/discord-types";
 import { findComponentByCodeLazy } from "@webpack";
 import { MessageActions } from "@webpack/common";
 

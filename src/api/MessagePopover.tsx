@@ -1,24 +1,12 @@
 /*
- * Vencord, a modification for Discord's desktop app
- * Copyright (c) 2022 Vendicated and contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-*/
+ * Runcord, a Discord client mod
+ * Copyright (c) 2026 RuncordDev and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 
 import ErrorBoundary from "@components/ErrorBoundary";
+import { Message } from "@runcord/discord-types";
 import { IconComponent, IconProps } from "@utils/types";
-import { Message } from "@vencord/discord-types";
 import type { ComponentType, HTMLProps, ReactElement } from "react";
 
 import { useSettings } from "./Settings";
@@ -76,7 +64,7 @@ function PopoverButton({ Component, message, render }: PopoverProps & { render: 
     return item && <Component {...item} />;
 }
 
-function VencordPopoverButtons({ Component, message }: PopoverProps) {
+function RuncordPopoverButtons({ Component, message }: PopoverProps) {
     const { messagePopoverButtons } = useSettings(["uiElements.messagePopoverButtons.*"]).uiElements;
 
     const elements = Array.from(MessagePopoverButtonMap.entries())
@@ -94,5 +82,5 @@ export function _buildPopoverElements(
     Component: React.ComponentType<MessagePopoverButtonItem>,
     message: Message
 ) {
-    return <VencordPopoverButtons Component={Component} message={message} />;
+    return <RuncordPopoverButtons Component={Component} message={message} />;
 }

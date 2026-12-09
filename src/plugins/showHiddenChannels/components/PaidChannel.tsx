@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,8 +8,8 @@ import { ExpandableSection } from "@components/ExpandableCard";
 import { Heading } from "@components/Heading";
 import { Span } from "@components/Span";
 import { cl } from "@plugins/showHiddenChannels";
+import type { Channel, FluxStore } from "@runcord/discord-types";
 import { classes } from "@utils/misc";
-import type { Channel, FluxStore } from "@vencord/discord-types";
 import { findByCodeLazy, findComponentByCodeLazy, findStoreLazy } from "@webpack";
 import { useCallback, useStateFromStores } from "@webpack/common";
 import type { ComponentType, PropsWithChildren } from "react";

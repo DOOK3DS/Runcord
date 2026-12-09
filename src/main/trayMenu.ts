@@ -4,12 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { gitHash } from "./utils/constants";
 import { app, BaseWindow, BrowserWindow, dialog, Menu, MenuItemConstructorOptions, shell } from "electron";
 import aboutHtml from "file://about.html?minify";
 
 import updater from "./updater";
-import { SETTINGS_DIR, THEMES_DIR } from "./utils/constants";
+import { gitHash, SETTINGS_DIR, THEMES_DIR } from "./utils/constants";
 
 const isTrayMenu = (template: MenuItemConstructorOptions[]) =>
     template.at(-1)?.role === "quit";

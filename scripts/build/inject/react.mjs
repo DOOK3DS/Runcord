@@ -21,4 +21,4 @@ export let RuncordCreateElement =
     (...args) => (RuncordCreateElement = Runcord.Webpack.Common.React.createElement)(...args);
 
 // Backward compatibility
-export { RuncordFragment as VencordFragment, RuncordCreateElement as VencordCreateElement };
+export { RuncordCreateElement as VencordCreateElement,RuncordFragment as VencordFragment };

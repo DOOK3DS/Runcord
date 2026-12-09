@@ -1,11 +1,11 @@
 /*
- * Vencord, a Discord client mod
+ * Runcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import type { ConfirmModalProps, ModalCheckbox, ModalCheckboxProps } from "@runcord/discord-types";
 import { getIntlMessage } from "@utils/discord";
-import type { ConfirmModalProps, ModalCheckbox, ModalCheckboxProps } from "@vencord/discord-types";
 import { findComponentByCodeLazy } from "@webpack";
 import { Modal, useLayoutEffect, useRef, useState } from "@webpack/common";
 

@@ -1,58 +1,46 @@
 /*
- * Vencord, a modification for Discord's desktop app
- * Copyright (c) 2023 Vendicated and contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-*/
+ * Runcord, a Discord client mod
+ * Copyright (c) 2026 RuncordDev and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 
 export const enum IpcEvents {
-    INIT_FILE_WATCHERS = "VencordInitFileWatchers",
+    INIT_FILE_WATCHERS = "RuncordInitFileWatchers",
 
-    OPEN_QUICKCSS = "VencordOpenQuickCss",
-    GET_QUICK_CSS = "VencordGetQuickCss",
-    SET_QUICK_CSS = "VencordSetQuickCss",
-    QUICK_CSS_UPDATE = "VencordQuickCssUpdate",
+    OPEN_QUICKCSS = "RuncordOpenQuickCss",
+    GET_QUICK_CSS = "RuncordGetQuickCss",
+    SET_QUICK_CSS = "RuncordSetQuickCss",
+    QUICK_CSS_UPDATE = "RuncordQuickCssUpdate",
 
-    GET_SETTINGS = "VencordGetSettings",
-    SET_SETTINGS = "VencordSetSettings",
+    GET_SETTINGS = "RuncordGetSettings",
+    SET_SETTINGS = "RuncordSetSettings",
 
-    GET_THEMES_LIST = "VencordGetThemesList",
-    GET_THEME_DATA = "VencordGetThemeData",
-    GET_THEME_SYSTEM_VALUES = "VencordGetThemeSystemValues",
-    THEME_UPDATE = "VencordThemeUpdate",
+    GET_THEMES_LIST = "RuncordGetThemesList",
+    GET_THEME_DATA = "RuncordGetThemeData",
+    GET_THEME_SYSTEM_VALUES = "RuncordGetThemeSystemValues",
+    THEME_UPDATE = "RuncordThemeUpdate",
 
-    OPEN_EXTERNAL = "VencordOpenExternal",
-    OPEN_THEMES_FOLDER = "VencordOpenThemesFolder",
-    OPEN_SETTINGS_FOLDER = "VencordOpenSettingsFolder",
+    OPEN_EXTERNAL = "RuncordOpenExternal",
+    OPEN_THEMES_FOLDER = "RuncordOpenThemesFolder",
+    OPEN_SETTINGS_FOLDER = "RuncordOpenSettingsFolder",
 
-    UPDATER_LIST_UPDATES = "VencordGetUpdates",
-    UPDATER_GET_REPO = "VencordGetRepo",
-    UPDATER_FETCH_UPDATE = "VencordUpdate",
-    UPDATER_APPLY_UPDATE = "VencordBuild",
+    UPDATER_LIST_UPDATES = "RuncordGetUpdates",
+    UPDATER_GET_REPO = "RuncordGetRepo",
+    UPDATER_FETCH_UPDATE = "RuncordUpdate",
+    UPDATER_APPLY_UPDATE = "RuncordBuild",
 
-    OPEN_MONACO_EDITOR = "VencordOpenMonacoEditor",
-    GET_MONACO_THEME = "VencordGetMonacoTheme",
+    OPEN_MONACO_EDITOR = "RuncordOpenMonacoEditor",
+    GET_MONACO_THEME = "RuncordGetMonacoTheme",
 
-    GET_PLUGIN_IPC_METHOD_MAP = "VencordGetPluginIpcMethodMap",
+    GET_PLUGIN_IPC_METHOD_MAP = "RuncordGetPluginIpcMethodMap",
 
-    CSP_IS_DOMAIN_ALLOWED = "VencordCspIsDomainAllowed",
-    CSP_REMOVE_OVERRIDE = "VencordCspRemoveOverride",
-    CSP_REQUEST_ADD_OVERRIDE = "VencordCspRequestAddOverride",
+    CSP_IS_DOMAIN_ALLOWED = "RuncordCspIsDomainAllowed",
+    CSP_REMOVE_OVERRIDE = "RuncordCspRemoveOverride",
+    CSP_REQUEST_ADD_OVERRIDE = "RuncordCspRequestAddOverride",
 
-    GET_RENDERER_CSS = "VencordGetRendererCss",
-    RENDERER_CSS_UPDATE = "VencordRendererCssUpdate",
-    PRELOAD_GET_RENDERER_JS = "VencordPreloadGetRendererJs",
+    GET_RENDERER_CSS = "RuncordGetRendererCss",
+    RENDERER_CSS_UPDATE = "RuncordRendererCssUpdate",
+    PRELOAD_GET_RENDERER_JS = "RuncordPreloadGetRendererJs",
 
-    SUPPORTS_WINDOWS_MATERIAL = "VencordSupportsWindowsMaterial",
+    SUPPORTS_WINDOWS_MATERIAL = "RuncordSupportsWindowsMaterial",
 }

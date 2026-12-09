@@ -8,7 +8,7 @@ permissions:
 
 jobs:
     publish-extension:
-        if: github.repository == 'Vendicated/Vencord'
+        if: github.repository == 'RuncordDev/Runcord'
         runs-on: ubuntu-latest
 
         steps:
