@@ -5,7 +5,7 @@
 
 The cutest Discord client mod
 
-![](https://github.com/user-attachments/assets/3fac98c0-c411-4d2a-97a3-13b7da8687a2)
+![](img/Painel.png)
 
 ## Features
 
@@ -68,9 +68,8 @@ Additionally, make sure not to post screenshots with Runcord in a server where y
 
 ## Performance Core
 
-![Performance Core - Real-time metrics](img/Painel.png)
 ![Performance Core - Detailed dashboard](img/Performance%20Core.png)
-![Performance Core - Cache metrics](img/baixados%20%282%29.png)
+![Performance Core - Cache metrics](img/Startup-Timings.png)
 
 Runcord includes a native Rust-based Performance Core that provides real-time monitoring and adaptive optimization:
 
