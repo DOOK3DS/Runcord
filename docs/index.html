@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="The cutest Discord client mod - Runcord">
     <title>Runcord - The Cutest Discord Client Mod</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧡</text></svg>">
+    <link rel="icon" href="cute-Runlogo.png">
     <style>
         * {
             margin: 0;
@@ -15,115 +15,180 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            color: #e0e0e0;
+            background: #232323;
+            color: #aeaca2;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
+        /* Top navbar */
+        .nav {
+            height: 56px;
+            background: #1c1c1c;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .header {
-            text-align: center;
-            padding: 2rem 0;
-            border-bottom: 1px solid #3a3a3a;
-            margin-bottom: 2rem;
-        }
-
-        .logo {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1rem;
-            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
-        }
-
-        .title {
-            font-size: 2.5rem;
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #aeaca2;
+            text-decoration: none;
             font-weight: 800;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(90deg, #f97316, #eab308);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .subtitle {
-            color: #888;
             font-size: 1.1rem;
+            letter-spacing: 0.02em;
         }
 
+        .nav-brand img {
+            height: 30px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #aeaca2;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* Hero */
         .hero {
             text-align: center;
-            padding: 2rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-logo {
+            width: 440px;
+            max-width: 80vw;
+            height: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #aeaca2;
             margin-bottom: 2rem;
         }
 
-        .feature-grid {
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #f9a8d4;
+            color: #1c1c1c;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(249, 168, 212, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #aeaca2;
+            border: 1px solid #3a3a3a;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #aeaca2;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Feature grid */
+        .features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
         }
 
         .feature-card {
-            background: #252525;
+            background: #2f2f2f;
             border-radius: 12px;
             padding: 1.5rem;
-            text-align: center;
-            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: left;
         }
 
-        .feature-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 0.75rem;
+        .feature-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
         }
 
         .feature-title {
-            font-weight: 600;
+            font-weight: 700;
+            color: #e8e6dd;
+            font-size: 1.05rem;
             margin-bottom: 0.5rem;
         }
 
         .feature-desc {
-            color: #888;
-            font-size: 0.9rem;
+            color: #aeaca2;
+            font-size: 0.95rem;
+            line-height: 1.5;
         }
 
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(90deg, #f97316, #f59e0b);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            margin: 0.5rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
-        }
-
+        /* Download section */
         .download-section {
-            background: #252525;
+            background: #2f2f2f;
             border-radius: 12px;
             padding: 2rem;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
         }
 
         .download-title {
             font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #fff;
+            font-weight: 700;
+            color: #e8e6dd;
+            margin-bottom: 1.5rem;
         }
 
         .download-item {
@@ -138,182 +203,263 @@
             border-bottom: none;
         }
 
-        .platform-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
         .platform-name {
-            font-weight: 500;
+            font-weight: 600;
+            color: #e8e6dd;
+            font-size: 1rem;
         }
 
         .platform-desc {
             font-size: 0.85rem;
-            color: #888;
+            color: #aeaca2;
         }
 
+        .btn-download {
+            background: linear-gradient(90deg, #f97316, #f59e0b);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Support */
         .support-section {
             text-align: center;
-            padding: 2rem 0;
+            margin-bottom: 3rem;
         }
 
         .support-title {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #e8e6dd;
+            margin-bottom: 0.75rem;
+        }
+
+        .support-text {
+            color: #aeaca2;
+            margin-bottom: 1.25rem;
         }
 
         .support-link {
             display: inline-block;
-            background: #252525;
-            color: #fff;
-            padding: 0.75rem 1.5rem;
+            border: 1px solid #3a3a3a;
+            color: #aeaca2;
+            padding: 0.7rem 1.5rem;
             border-radius: 8px;
             text-decoration: none;
-            border: 1px solid #3a3a3a;
-            transition: all 0.2s;
+            font-weight: 600;
+            transition: all 0.15s;
         }
 
         .support-link:hover {
-            background: #333;
-            transform: translateY(-2px);
+            border-color: #aeaca2;
+            color: #fff;
         }
 
-        .footer {
-            text-align: center;
-            padding: 2rem 0;
-            border-top: 1px solid #3a3a3a;
+        /* Footer */
+        .footer-bar {
+            background: #1c1c1c;
+            padding: 1.2rem 2rem;
             margin-top: 2rem;
-            color: #666;
-            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 1rem;
+        .footer-text {
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #f9a8d4;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .footer-links a {
+            color: #aeaca2;
+            text-decoration: none;
+            font-size: 1.15rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .footer-disclaimer {
+            text-align: center;
+            color: #666;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            padding: 1rem 2rem 2rem;
+            background: #1c1c1c;
+        }
+
+        @media (max-width: 800px) {
+            .features {
+                grid-template-columns: 1fr;
             }
-            
-            .title {
-                font-size: 1.8rem;
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            .nav {
+                padding: 0 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <img src="cute-Runlogo.png" alt="Runcord Logo" class="logo">
-            <h1 class="title">Runcord</h1>
-            <p class="subtitle">The cutest Discord client mod</p>
+    <!-- Navbar -->
+    <nav class="nav">
+        <a href="#" class="nav-brand">
+            <img src="cute-Runlogo.png" alt="Runcord logo">
+        </a>
+        <div class="nav-links">
+            <a href="#download">Download</a>
+            <a href="#features">Plugins</a>
+            <a href="#support">Support &amp; FAQ</a>
+            <a href="https://github.com/DOOK3DS/Runcord" target="_blank" rel="noopener">GitHub</a>
         </div>
+    </nav>
 
+    <div class="container">
         <!-- Hero -->
-        <div class="hero">
-            <p>Runcord is an open-source Discord client modification that provides 100+ built-in plugins, performance monitoring, and extensive customization options.</p>
-        </div>
+        <section class="hero">
+            <img src="cute-Runlogo.png" alt="Runcord" class="hero-logo">
+            <h1 class="hero-title">The cutest Discord client mod</h1>
+            <div class="hero-actions">
+                <a href="#download" class="btn-primary">Download Runcord</a>
+                <a href="https://discord.gg/D9uwnFnqmd" class="btn-secondary" target="_blank" rel="noopener">Join our Support Server</a>
+                <a href="https://github.com/DOOK3DS/Runcord" class="btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+        </section>
 
         <!-- Features -->
-        <div class="feature-grid">
+        <section class="features" id="features">
             <div class="feature-card">
-                <div class="feature-icon">🔌</div>
+                <div class="feature-icon-box" style="background:#3a3318;">💡</div>
                 <div class="feature-title">Easy Install</div>
-                <div class="feature-desc">One-click installation for desktop Discord</div>
+                <div class="feature-desc">Super easy to install thanks to our installer scripts</div>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <div class="feature-title">Custom CSS</div>
-                <div class="feature-desc">Built-in CSS editor with theme support</div>
+                <div class="feature-icon-box" style="background:#3a1f24;">❤️</div>
+                <div class="feature-title">User Friendly</div>
+                <div class="feature-desc">Comes with all plugins preinstalled. Just enable what you like and you're done</div>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <div class="feature-title">Performance Core</div>
-                <div class="feature-desc">Native Rust engine for monitoring and optimization</div>
+                <div class="feature-icon-box" style="background:#18332e;">🌐</div>
+                <div class="feature-title">Excellent Browser Support</div>
+                <div class="feature-desc">Works just as well inside your favourite Browser!</div>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">🔒</div>
+                <div class="feature-icon-box" style="background:#332a18;">🔒</div>
                 <div class="feature-title">Privacy Friendly</div>
-                <div class="feature-desc">Blocks analytics & crash reporting by default</div>
+                <div class="feature-desc">Blocks Discord analytics &amp; crash reports out of the box</div>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">🔄</div>
-                <div class="feature-title">Settings Sync</div>
-                <div class="feature-desc">Keep plugins synced across devices</div>
+                <div class="feature-icon-box" style="background:#3a2a18;">📦</div>
+                <div class="feature-title">Maintained Actively</div>
+                <div class="feature-desc">No more broken plugins! Bugs are usually fixed within a day</div>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <div class="feature-title">Active Development</div>
-                <div class="feature-desc">Plugins fixed within 12 hours</div>
+                <div class="feature-icon-box" style="background:#2a2438;">🛠️</div>
+                <div class="feature-title">Developer Friendly</div>
+                <div class="feature-desc">Flexible and robust plugin system with many APIs empowering you</div>
             </div>
-        </div>
+        </section>
+
+        <!-- Performance Core highlight (Runcord only) -->
+        <section class="download-section">
+            <h2 class="download-title">📊 Performance Core</h2>
+            <p style="color:#aeaca2; line-height:1.6;">Runcord includes a native Rust engine that monitors CPU, memory, FPS and DOM in real time, with automatic leak detection and safe optimizations (cache trimming, GC hints, throttling).</p>
+        </section>
 
         <!-- Download -->
-        <div class="download-section">
+        <section class="download-section" id="download">
             <h2 class="download-title">Download</h2>
             <div class="download-item">
-                <div class="platform-info">
-                    <span class="platform-name">Windows</span>
-                    <span class="platform-desc">Auto-installer for Discord Desktop</span>
+                <div>
+                    <div class="platform-name">Windows</div>
+                    <div class="platform-desc">Auto-installer for Discord Desktop</div>
                 </div>
-                <a href="#" class="cta-button" id="download-windows">Download</a>
+                <a href="#" class="btn-download" id="dl-windows">Download</a>
             </div>
             <div class="download-item">
-                <div class="platform-info">
-                    <span class="platform-name">macOS</span>
-                    <span class="platform-desc">Auto-installer for Discord Desktop</span>
+                <div>
+                    <div class="platform-name">macOS</div>
+                    <div class="platform-desc">Auto-installer for Discord Desktop</div>
                 </div>
-                <a href="#" class="cta-button" id="download-macos">Download</a>
+                <a href="#" class="btn-download" id="dl-macos">Download</a>
             </div>
             <div class="download-item">
-                <div class="platform-info">
-                    <span class="platform-name">Linux</span>
-                    <span class="platform-desc">Auto-installer for Discord Desktop</span>
+                <div>
+                    <div class="platform-name">Linux</div>
+                    <div class="platform-desc">Auto-installer for Discord Desktop</div>
                 </div>
-                <a href="#" class="cta-button" id="download-linux">Download</a>
+                <a href="#" class="btn-download" id="dl-linux">Download</a>
             </div>
             <div class="download-item">
-                <div class="platform-info">
-                    <span class="platform-name">Browser</span>
-                    <span class="platform-desc">Userscript for web Discord</span>
+                <div>
+                    <div class="platform-name">Browser</div>
+                    <div class="platform-desc">Userscript for web Discord</div>
                 </div>
-                <a href="#" class="cta-button" id="download-extension">Install</a>
+                <a href="#" class="btn-download" id="dl-browser">Install</a>
             </div>
-        </div>
+        </section>
 
         <!-- Support -->
-        <div class="support-section">
+        <section class="support-section" id="support">
             <h2 class="support-title">Get Support</h2>
-            <p style="color: #888; margin-bottom: 1rem;">Join our community server for help and discussions</p>
-            <a href="https://discord.gg/D9uwnFnqmd" class="support-link">Discord Community</a>
-        </div>
+            <p class="support-text">Join our community server for help and discussions</p>
+            <a href="https://discord.gg/D9uwnFnqmd" class="support-link" target="_blank" rel="noopener">Discord Community</a>
+        </section>
+    </div>
 
-        <!-- Footer -->
-        <div class="footer">
-            <p>Runcord is a Discord client mod. Discord is a trademark of Discord Inc.</p>
-            <p style="margin-top: 0.5rem;">Available under GPL-3.0-or-later</p>
-            <p style="margin-top: 1rem;"><a href="https://github.com/RuncordDev/Runcord" style="color: #f97316;">GitHub</a> • <a href="https://github.com/RuncordDev/Runcord" style="color: #f97316;">Sponsor</a></p>
+    <!-- Footer -->
+    <div class="footer-bar">
+        <span class="footer-text">Source Code — Discord is trademark of Discord Inc. Runcord is not affiliated with or endorsed by Discord Inc.</span>
+        <div class="footer-links">
+            <a href="https://discord.gg/D9uwnFnqmd" target="_blank" rel="noopener" title="Discord">💬</a>
+            <a href="https://github.com/DOOK3DS/Runcord" target="_blank" rel="noopener" title="GitHub">🐙</a>
+            <a href="https://github.com/DOOK3DS/Runcord" target="_blank" rel="noopener" title="Sponsor">🤍</a>
         </div>
+    </div>
+    <div class="footer-disclaimer">
+        Runcord is a Discord client mod. Available under GPL-3.0-or-later.
     </div>
 
     <script>
-        // Download button handlers
-        document.getElementById('download-windows')?.addEventListener('click', function(e) {
+        document.getElementById('dl-windows')?.addEventListener('click', function(e) {
             e.preventDefault();
             alert('Download would redirect to GitHub Releases');
         });
-        
-        document.getElementById('download-macos')?.addEventListener('click', function(e) {
+        document.getElementById('dl-macos')?.addEventListener('click', function(e) {
             e.preventDefault();
             alert('Download would redirect to GitHub Releases');
         });
-        
-        document.getElementById('download-linux')?.addEventListener('click', function(e) {
+        document.getElementById('dl-linux')?.addEventListener('click', function(e) {
             e.preventDefault();
             alert('Download would redirect to GitHub Releases');
         });
-        
-        document.getElementById('download-extension')?.addEventListener('click', function(e) {
+        document.getElementById('dl-browser')?.addEventListener('click', function(e) {
             e.preventDefault();
             alert('Browser extension coming soon!');
         });
