@@ -18,6 +18,8 @@ The cutest Discord client mod
 -   Privacy friendly: blocks Discord analytics & crash reporting out of the box and has no telemetry
 -   Maintained very actively, broken plugins are usually fixed within 12 hours
 -   Settings sync: Keep your plugins and their settings synchronised between devices / apps (optional)
+-   **Runcord Performance Core**: Native Rust engine for continuous monitoring and adaptive optimization. Tracks CPU, memory, FPS, and DOM stats with automatic leak detection and safe optimizations (cache trimming, GC hints, throttling)
+-   **Updater Integration**: Automatic updates from GitHub with optional notification and background download
 
 
 ## Installing / Uninstalling
@@ -63,3 +65,30 @@ Regardless, if your account is very important to you and it getting disabled wou
 Additionally, make sure not to post screenshots with Runcord in a server where you might get banned for it
 
 </details>
+
+## Performance Core
+
+![Performance Tab Screenshot](https://github.com/user-attachments/assets/3fac98c0-c411-4d2a-97a3-13b7da8687a2)
+
+Runcord includes a native Rust-based Performance Core that provides real-time monitoring and adaptive optimization:
+
+### Features
+- **Native Monitoring**: Low-overhead (~0.045% CPU) metrics collection via a ~780 KB `.node` module
+- **Automatic Leak Detection**: Detects memory leaks via slope analysis (requires >1.5 MB/min and r² > 0.5)
+- **Safe Optimizations**: Only performs allowed actions:
+  - Cache trimming (when leak detected AND cache ≥ 2 MB or ≥ 1500 entries)
+  - GC hints (only if `globalThis.gc` exists)
+  - Sampling throttling (on sustained high CPU)
+- **Real-time Dashboard**: View CPU, memory, FPS, and DOM stats in Settings → Runcord → Performance
+
+### How It Works
+| Threshold | Action |
+|-----------|--------|
+| Heap ratio ≥ 75% | GC hint |
+| Leak detected (slope > 1.5 MB/min, r² > 0.5) | Cache trimming |
+| CPU sustained ≥ 50% | Throttle sampling to 5s |
+
+### Requirements
+- Requires Discord Desktop (Electron) installation
+- Works in the background without affecting user experience
+- Only interacts with internal metrics, never with Discord features or server communication
