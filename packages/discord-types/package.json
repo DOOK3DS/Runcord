@@ -1,0 +1,22 @@
+{
+    "name": "@runcord/discord-types",
+    "version": "1.15.22",
+    "private": false,
+    "description": "Typingscript definitions for the webpack modules of the Discord Web app",
+    "license": "LGPL-3.0-or-later",
+    "author": "Runcord Contributors",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/RuncordDev/Runcord.git",
+        "directory": "packages/discord-types"
+    },
+    "type": "module",
+    "types": "src/index.d.ts",
+    "dependencies": {
+        "moment": "catalog:",
+        "type-fest": "catalog:"
+    },
+    "peerDependencies": {
+        "@types/react": "catalog:"
+    }
+}

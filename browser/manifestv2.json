@@ -1,0 +1,49 @@
+{
+    "manifest_version": 2,
+    "minimum_chrome_version": "91",
+
+    "name": "Runcord Web",
+    "description": "The cutest Discord mod now in your browser",
+    "author": "RuncordDev",
+    "homepage_url": "https://github.com/RuncordDev/Runcord",
+    "icons": {
+        "128": "icon.png"
+    },
+
+    "permissions": [
+        "webRequest",
+        "webRequestBlocking",
+        "*://*.discord.com/*",
+        "https://raw.githubusercontent.com/*"
+    ],
+
+    "content_scripts": [
+        {
+            "run_at": "document_start",
+            "matches": ["*://*.discord.com/*"],
+            "js": ["content.js"],
+            "all_frames": true,
+            "world": "ISOLATED"
+        },
+        {
+            "run_at": "document_start",
+            "matches": ["*://*.discord.com/*"],
+            "js": ["dist/Runcord.js"],
+            "all_frames": true,
+            "world": "MAIN"
+        }
+    ],
+
+    "background": {
+        "scripts": ["background.js"]
+    },
+
+    "web_accessible_resources": ["dist/Runcord.js", "dist/Runcord.css", "vendor/*"],
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "runcord-firefox@runcorddev.org",
+            "strict_min_version": "128.0"
+        }
+    }
+}

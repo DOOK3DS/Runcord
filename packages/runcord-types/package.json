@@ -1,0 +1,36 @@
+{
+    "name": "@runcord/types",
+    "version": "1.15.22",
+    "private": false,
+    "description": "",
+    "keywords": [],
+    "license": "GPL-3.0-or-later",
+    "author": "RuncordDev",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/RuncordDev/Runcord.git",
+        "directory": "packages/runcord-types"
+    },
+    "types": "index.d.ts",
+    "scripts": {
+        "prepublishOnly": "tsx ./prepare.ts",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "dependencies": {
+        "@types/node": "catalog:",
+        "@runcord/discord-types": "workspace:",
+        "lodash": "catalog:",
+        "moment": "catalog:",
+        "ts-pattern": "catalog:",
+        "type-fest": "catalog:"
+    },
+    "devDependencies": {
+        "@types/fs-extra": "catalog:",
+        "fs-extra": "catalog:",
+        "tsx": "catalog:"
+    },
+    "peerDependencies": {
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:"
+    }
+}
