@@ -128,6 +128,11 @@ function copyDist() {
             if (fs.existsSync(src)) fs.copyFileSync(src, path.join(INSTALL_DIST, name));
         }
     }
+
+    const nativeSrc = path.join(REPO_DIST, "native");
+    if (fs.existsSync(nativeSrc)) {
+        fs.cpSync(nativeSrc, path.join(INSTALL_DIST, "native"), { recursive: true });
+    }
 }
 
 /* ---------- Instalar ---------- */

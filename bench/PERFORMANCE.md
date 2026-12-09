@@ -250,6 +250,86 @@ manter, um artefato `.wasm` no build e risco de divergência visual no GIF. Pela
 
 ---
 
+## Fase 3 — Runcord Performance Core (módulo nativo)
+
+Módulo nativo em Rust carregado **obrigatoriamente** no processo principal do Electron, com o motor de
+decisão, buffers de histórico e análise fora do heap do renderer. O renderer só coleta métricas que só
+ele enxerga (heap JS, FPS, nós do DOM, caches registrados) e executa ações permitidas.
+
+### Arquitetura
+
+| Camada | Responsabilidade |
+|---|---|
+| `native/runcord-perf-core` (Rust, N-API) | Buffer de 300 amostras, percentis, regressão de heap (detecção de leak), classificação de severidade, planejamento de ações com cooldown/backoff, ranking de plugins e caches, métricas de SO por PID (CPU, RSS, threads, I/O de disco) |
+| `src/main/perfCore.ts` | Carrega o `.node`, enriquece cada amostra com `app.getAppMetrics()`, expõe IPC, faz cache das métricas de SO a cada 5 s |
+| `src/api/PerformanceCore.ts` | Amostragem de heap/DOM/FPS a cada 2 s, registro de caches, execução e validação das ações, reversão/backoff |
+| `src/api/pluginMetrics.ts` | Tempo de `start()` e listeners Flux por plugin (instrumentação no `PluginManager`) |
+| `Settings → Runcord → Performance` | Painel com métricas, processos Electron, plugins, caches e histórico de ações |
+
+O renderer **não pode** carregar `.node` (sandbox), então tudo que é nativo roda no main e chega por IPC.
+
+### Custo do próprio monitor (medido no Discord real, via CDP)
+
+| Etapa | Antes | Depois |
+|---|---:|---:|
+| Custo por amostra (build + IPC + ingest + métricas de SO) | **4,28 ms** | **0,90 ms** |
+| Cadência | 2 s | 2 s |
+| Custo médio de CPU | ~0,21% de um núcleo | **~0,045% de um núcleo** (0,006% de 8 núcleos) |
+
+A diferença veio de ler I/O de disco e threads (`sysinfo::refresh_processes`) a cada amostra; esses dados
+mudam devagar, então agora são atualizados a cada 5 s e reaproveitados. CPU e memória de cada processo
+continuam vindo do Electron a cada amostra (barato).
+
+Memória do motor: 300 amostras × ~56 bytes ≈ **17 KB**, mais o histórico de ações — tudo em Rust, fora do
+heap JS. O renderer não ganhou nenhum cache novo, então o heap medido não muda (variação < 1 MB).
+
+### O que o motor faz hoje
+
+| Ação | Quando | Reversível? |
+|---|---|---|
+| `trim-caches` | Crescimento de heap > 1,5 MB/min com r² > 0,5 **e** caches ≥ 2 MB ou ≥ 1500 entradas | Sim — caches repopulam sob demanda |
+| `gc-hint` | Heap ≥ 90% do limite | Sim — só sugere GC se `global.gc` existir; senão é marcada como ineficaz |
+| `throttle-sampling` | CPU sustentado ≥ 50% | Sim — volta a 2 s quando a severidade normaliza |
+| `nothing` | Caso normal (o caso do usuário) | — |
+
+Cada ação é medida antes/depois (`recordOutcome`). Se o ganho for < 0,5%, ela é marcada como **ineficaz**
+e o cooldown dobra (até 16×), então o motor para de tentar em vez de insistir. Não há telemetria, não há
+rede, não há escrita em disco e nenhuma função do Discord é alterada.
+
+### Caches registrados (opt-in, nunca arbitrários)
+
+O motor **não** vasculha objetos do Discord nem do Vencord: ele só mexe em caches que se registram via
+`Runcord.Api.PerformanceCore.registerCache({ name, plugin, entries, bytes, trim })`.
+
+| Cache | Plugin | Efeito do trim |
+|---|---|---|
+| `messageLinkEmbeds.messages` | MessageLinkEmbeds | Remove os previews mais antigos (recarregam ao rolar) |
+| `whoReacted.reactions` | WhoReacted | Descarta listas de reações já buscadas (refetch ao abrir) |
+
+Com a configuração padrão (8 plugins de API) nenhum cache é registrado, então `trim-caches` nunca dispara.
+
+### Limitações assumidas (por segurança, não por falta de tempo)
+
+- **GPU:** o Electron não expõe utilização de GPU; o painel mostra CPU/memória do processo de GPU. Ler
+  contadores de fornecedor exigiria código específico por driver — fora do escopo seguro.
+- **Re-renderizações do React / virtualização:** exigiria patchear componentes do Discord, o que muda
+  comportamento e quebra com atualizações. Deliberadamente **não** implementado.
+- **Timers/listeners globais:** contar timers exigiria interceptar `setTimeout` globalmente. Fora do escopo;
+  listeners são contados apenas para plugins (Flux), que é dado real e barato.
+- **Reversão de `trim-caches`:** o conteúdo descartado não é restaurado (é cache); o comportamento do plugin
+  não muda, só o custo de recarregar. Se não houver ganho, o motor aprende e para de tentar.
+
+### Verificação
+
+| Verificação | Resultado |
+|---|---|
+| Testes do motor nativo (`pnpm native:test`) | **30 checks, 0 falhas** (severidade, leak, trim, outcome, cooldown, backoff, CPU/FPS, heap pressure, SO) |
+| Carga real no Discord | módulo carregado, `available: true`, amostras a cada ~2,1 s, 41 amostras em ~90 s |
+| `pnpm test` (build, standalone, web, lint, fmt, geração de plugins) | OK |
+| Instalação | addon copiado para `%APPDATA%\Runcord\dist\native`, carregado pelo Discord |
+
+---
+
 ## Próximos passos (maiores ganhos, exigem decisão)
 
 1. ~~Memória dos plugins~~ **Feito:** 131,0 → 123,7 MB com todos os plugins; hotspot isolado e corrigido.
@@ -259,7 +339,8 @@ manter, um artefato `.wasm` no build e risco de divergência visual no GIF. Pela
 O que sobra, se o objetivo for cortar mais:
 
 - **Estado de runtime da sessão** (o que fazia o heap chegar a 228 MB): é cache do próprio Discord +
-  plugins ativos. Limitar isso muda retenção/UX e precisa de aprovação caso a caso.
+  plugins ativos. Agora o Performance Core mede isso continuamente e mostra no painel quais plugins e
+  caches pesam; limitar a retenção muda UX e precisa de aprovação caso a caso.
 - **Patcher** (varredura de módulos do Discord no boot): candidato real de startup, mas exige medição
   própria antes de qualquer mudança e tem alto risco de compatibilidade.
 
@@ -267,11 +348,17 @@ O que sobra, se o objetivo for cortar mais:
 
 ## Arquivos
 
+- `native/runcord-perf-core/` — motor Rust (N-API): amostras, percentis, leak, severidade, ações
+- `src/main/perfCore.ts` — carregamento do addon, métricas de processo e IPC
+- `src/api/PerformanceCore.ts` — amostragem do renderer, registro de caches, execução das ações
+- `src/api/pluginMetrics.ts` — tempo de start e listeners por plugin
+- `src/components/settings/tabs/performance/` — painel de desempenho
 - `src/utils/css.ts` — `classNameFactory`, `classNameToSelector`
 - `src/utils/text.ts` — `wordsFromCamel`, `wordsFromPascal`, `formatDuration`
 - `src/utils/misc.ts` — `classes`
 - `src/plugins/betterSettings/index.tsx` — `eagerLoad` padrão `false`
 - `scripts/build/buildWeb.mjs` — corrigido caminho do CSS do userscript
+- `scripts/build/buildNative.mjs` — compila o Rust e publica `dist/native/runcord_perf_core.node`
 - `bench/` — harness de baseline, teste diferencial, profiler do renderer, medição de heap por plugin,
-  medição do pipeline de imagens e driver do fast-anything
+  medição do pipeline de imagens, testes do motor nativo e driver do fast-anything
 - `.oxlintrc.json` — `bench/` fora do lint (scripts de desenvolvimento)

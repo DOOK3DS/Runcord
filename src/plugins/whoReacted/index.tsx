@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { registerCache, unregisterCache } from "@api/PerformanceCore";
 import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
@@ -146,8 +147,25 @@ export default definePlugin({
         }
     ],
 
-    renderUsers: ErrorBoundary.wrap(({ message, emoji, type }: ReactionProps) => {
-        const forceUpdate = useForceUpdater();
+    start() {
+        registerCache({
+            name: "whoReacted.reactions",
+            plugin: "WhoReacted",
+            entries: () => Object.keys(reactions).length,
+            trim(keepEntries) {
+                const keys = Object.keys(reactions);
+                const excess = keys.length - keepEntries;
+                if (excess <= 0) return;
+                for (let i = 0; i < excess; i++) delete reactions[keys[i]];
+            }
+        });
+    },
+
+    stop() {
+        unregisterCache("whoReacted.reactions");
+    },
+
+    renderUsers: ErrorBoundary.wrap(({ message, emoji, type }: ReactionProps) => { const forceUpdate = useForceUpdater();
 
         useEffect(() => {
             const cb = (e: any) => {

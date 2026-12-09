@@ -13,6 +13,7 @@ import { addMessageAccessory, removeMessageAccessory } from "@api/MessageAccesso
 import { addMessageDecoration, removeMessageDecoration } from "@api/MessageDecorations";
 import { addMessageClickListener, addMessagePreEditListener, addMessagePreSendListener, removeMessageClickListener, removeMessagePreEditListener, removeMessagePreSendListener } from "@api/MessageEvents";
 import { addMessagePopoverButton, removeMessagePopoverButton } from "@api/MessagePopover";
+import { recordPluginListeners, recordPluginStart } from "@api/pluginMetrics";
 import { Settings, SettingsStore } from "@api/Settings";
 import { disableStyle, enableStyle } from "@api/Styles";
 import { traceFunction } from "@debug/Tracer";
@@ -165,6 +166,8 @@ export function subscribePluginFluxEvents(p: Plugin, fluxDispatcher: typeof Flux
 
             fluxDispatcher.subscribe(event as FluxEvents, wrappedHandler);
         }
+
+        recordPluginListeners(p.name, Object.keys(p.flux).length);
     }
 }
 
@@ -202,7 +205,9 @@ export const startPlugin = traceFunction("startPlugin", function startPlugin(p: 
             return false;
         }
         try {
+            const startTime = performance.now();
             p.start();
+            recordPluginStart(name, performance.now() - startTime);
         } catch (e) {
             logger.error(`Failed to start ${name}\n`, e);
             return false;

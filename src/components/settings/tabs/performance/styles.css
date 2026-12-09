@@ -1,0 +1,67 @@
+.vc-perf-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+}
+
+.vc-perf-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--background-base-low);
+}
+
+.vc-perf-metric-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.vc-perf-metric-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-default);
+}
+
+.vc-perf-metric-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.vc-perf-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.vc-perf-note {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.vc-perf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.vc-perf-table th,
+.vc-perf-table td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.vc-perf-table th {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.vc-perf-reason {
+    color: var(--text-muted);
+    max-width: 360px;
+}

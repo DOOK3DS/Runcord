@@ -32,3 +32,6 @@ bench/out
 bench/util-bench.cjs
 bench/correctness.cjs
 bench/stickers
+
+# Build do módulo nativo (Rust)
+native/runcord-perf-core/target

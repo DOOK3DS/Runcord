@@ -43,4 +43,8 @@ export const enum IpcEvents {
     PRELOAD_GET_RENDERER_JS = "RuncordPreloadGetRendererJs",
 
     SUPPORTS_WINDOWS_MATERIAL = "RuncordSupportsWindowsMaterial",
+
+    PERF_CORE_INGEST = "RuncordPerfCoreIngest",
+    PERF_CORE_OUTCOME = "RuncordPerfCoreOutcome",
+    PERF_CORE_REPORT = "RuncordPerfCoreReport",
 }

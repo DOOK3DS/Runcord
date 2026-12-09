@@ -18,6 +18,7 @@ import * as $MessageUpdater from "./MessageUpdater";
 import * as $Notices from "./Notices";
 import * as $Notifications from "./Notifications";
 export * as PluginManager from "./PluginManager";
+import * as $PerformanceCore from "./PerformanceCore";
 import * as $ServerList from "./ServerList";
 import * as $Settings from "./Settings";
 import * as $Styles from "./Styles";
@@ -117,3 +118,10 @@ export const UserSettings = $UserSettings;
  * Don't use this
  */
 export const Themes = $Themes;
+
+/**
+ * Runcord Performance Core: continuous profiling, leak detection and safe
+ * self-tuning. Plugins can register their caches so the core can measure and
+ * trim them when the engine detects memory pressure.
+ */
+export const PerformanceCore = $PerformanceCore;

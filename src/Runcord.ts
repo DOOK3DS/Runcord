@@ -39,6 +39,7 @@ import { SettingsRouter } from "@webpack/common";
 
 import { get as dsGet } from "./api/DataStore";
 import { NotificationData, showNotification } from "./api/Notifications";
+import { startPerformanceCore } from "./api/PerformanceCore";
 import { initPluginManager, PMLogger, startAllPlugins } from "./api/PluginManager";
 import { PlainSettings, Settings, SettingsStore } from "./api/Settings";
 import { areLocalSettingsDirty, getCloudSettings, getCloudSyncDirection, markLocalSettingsDirty, putCloudSettings, shouldCloudSync } from "./api/SettingsSync/cloudSync";
@@ -149,6 +150,8 @@ async function init() {
     startAllPlugins(StartAt.WebpackReady);
 
     syncSettings();
+
+    startPerformanceCore();
 
     if (!IS_WEB && !IS_UPDATER_DISABLED) {
         runUpdateCheck();

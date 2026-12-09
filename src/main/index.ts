@@ -17,6 +17,7 @@
  */
 
 import "./ipcMain";
+import "./perfCore";
 
 import { app, net, protocol } from "electron";
 import { join } from "path";

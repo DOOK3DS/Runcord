@@ -140,4 +140,10 @@ window.RuncordNative = {
 
     pluginHelpers: {} as any,
     csp: {} as any,
+
+    perfCore: {
+        ingest: async () => ({ available: false, reason: "Runcord Performance Core is desktop-only" }),
+        outcome: async () => ({ available: false }),
+        report: async () => ({ available: false, reason: "Runcord Performance Core is desktop-only" }),
+    },
 };

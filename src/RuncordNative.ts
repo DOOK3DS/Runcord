@@ -7,6 +7,7 @@
 import type { Settings } from "@api/Settings";
 import type { CspRequestResult } from "@main/csp/manager";
 import type { PluginIpcMappings } from "@main/ipcPlugins";
+import type { PerfAnalysis, RendererSnapshot } from "@main/perfCore";
 import type { UserThemeHeader } from "@main/themes";
 import { UpdateData } from "@main/updater";
 import { IpcEvents } from "@shared/IpcEvents";
@@ -99,6 +100,15 @@ export default {
         removeOverride: (url: string) => invoke<boolean>(IpcEvents.CSP_REMOVE_OVERRIDE, url),
         requestAddOverride: (url: string, directives: string[], callerName: string) =>
             invoke<CspRequestResult>(IpcEvents.CSP_REQUEST_ADD_OVERRIDE, url, directives, callerName),
+    },
+
+    perfCore: {
+        ingest: (snapshot: RendererSnapshot) => invoke<PerfAnalysis>(IpcEvents.PERF_CORE_INGEST, snapshot),
+        outcome: (id: string, after: { heapUsedMB: number; cacheMB: number; }) =>
+            invoke<unknown>(IpcEvents.PERF_CORE_OUTCOME, id, after),
+        report: () => invoke<{ available: boolean; info?: Record<string, unknown>; cores?: number; report?: Record<string, any>; reason?: string; }>(
+            IpcEvents.PERF_CORE_REPORT
+        ),
     },
 
     pluginHelpers: PluginHelpers

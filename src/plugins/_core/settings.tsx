@@ -5,8 +5,8 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { BackupRestoreIcon, CloudIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, UpdaterIcon } from "@components/Icons";
-import { BackupAndRestoreTab, CloudTab, PatchHelperTab, PluginsTab, RuncordTab,ThemesTab, UpdaterTab } from "@components/settings/tabs";
+import { BackupRestoreIcon, ClockIcon, CloudIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, UpdaterIcon } from "@components/Icons";
+import { BackupAndRestoreTab, CloudTab, PatchHelperTab, PerformanceTab, PluginsTab, RuncordTab,ThemesTab, UpdaterTab } from "@components/settings/tabs";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
 import definePlugin, { IconProps, OptionType } from "@utils/types";
@@ -168,6 +168,13 @@ export default definePlugin({
                 title: "Plugins",
                 Component: PluginsTab,
                 Icon: PluginsIcon
+            }),
+            buildEntry({
+                key: "runcord_performance",
+                title: "Performance",
+                panelTitle: "Runcord Performance Core",
+                Component: PerformanceTab,
+                Icon: ClockIcon
             }),
             buildEntry({
                 key: "runcord_themes",

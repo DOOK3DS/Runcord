@@ -19,7 +19,7 @@
 
 // @ts-check
 
-import { readdir } from "fs/promises";
+import { copyFile, mkdir, readdir } from "fs/promises";
 import { join, resolve } from "path";
 
 import { BUILD_TIMESTAMP, buildOrWatchAll, commonOpts, commonRendererPlugins, exists, getMonacoEditorCdnUrl,globPlugins, IS_ANTI_CRASH_TEST, IS_DEV, IS_REPORTER, IS_STANDALONE, IS_UPDATER_DISABLED, resolvePluginName, stringifyValues, VERSION, watch } from "./common.mjs";
@@ -219,3 +219,19 @@ const buildConfigs = ([
 ]);
 
 await buildOrWatchAll(buildConfigs);
+
+if (!watch) {
+    const nativeSource = resolve("native/runcord-perf-core/target/release/runcord_perf_core.dll");
+    if (await exists(nativeSource)) {
+        try {
+            const nativeDir = resolve("dist/native");
+            await mkdir(nativeDir, { recursive: true });
+            await copyFile(nativeSource, join(nativeDir, "runcord_perf_core.node"));
+            console.log("Copied native Performance Core to dist/native");
+        } catch (err) {
+            console.warn("Could not copy the native Performance Core (close Discord and rebuild):", String(err));
+        }
+    } else {
+        console.warn("Native Performance Core not built; run `pnpm native:build` to include it");
+    }
+}

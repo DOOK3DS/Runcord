@@ -6,6 +6,7 @@
 
 import { addMessageAccessory, removeMessageAccessory } from "@api/MessageAccessories";
 import { updateMessage } from "@api/MessageUpdater";
+import { registerCache, unregisterCache } from "@api/PerformanceCore";
 import { definePluginSettings } from "@api/Settings";
 import { getUserSettingLazy } from "@api/UserSettings";
 import { Button } from "@components/Button";
@@ -392,6 +393,21 @@ export default definePlugin({
     },
 
     start() {
+        registerCache({
+            name: "messageLinkEmbeds.messages",
+            plugin: "MessageLinkEmbeds",
+            entries: () => messageCache.size,
+            trim(keepEntries) {
+                const excess = messageCache.size - keepEntries;
+                if (excess <= 0) return;
+                let removed = 0;
+                for (const key of messageCache.keys()) {
+                    if (removed++ >= excess) break;
+                    messageCache.delete(key);
+                }
+            }
+        });
+
         addMessageAccessory("MessageLinkEmbeds", props => {
             if (!messageLinkRegex.test(props.message.content))
                 return null;
@@ -408,6 +424,7 @@ export default definePlugin({
     },
 
     stop() {
+        unregisterCache("messageLinkEmbeds.messages");
         removeMessageAccessory("MessageLinkEmbeds");
     }
 });
