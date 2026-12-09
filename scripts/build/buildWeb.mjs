@@ -140,7 +140,7 @@ async function buildExtension(target, files) {
     console.info("Unpacked Extension written to dist/" + target);
 }
 
-const appendCssRuntime = readFile("dist/Vencord.user.css", "utf-8").then(content => {
+const appendCssRuntime = readFile("dist/Runcord.user.css", "utf-8").then(content => {
     const cssRuntime = `unsafeWindow._rcUserScriptRendererCss=\`${content.replaceAll("`", "\\`")}\``;
 
     return appendFile("dist/Runcord.user.js", cssRuntime);

@@ -25,3 +25,8 @@ ExtensionCache/
 /settings
 
 .env
+
+# Ferramentas de profiling (geradas localmente)
+.fast
+bench/out
+bench/*.cjs

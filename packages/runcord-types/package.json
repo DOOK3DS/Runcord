@@ -17,8 +17,8 @@
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "dependencies": {
-        "@types/node": "catalog:",
         "@runcord/discord-types": "workspace:",
+        "@types/node": "catalog:",
         "lodash": "catalog:",
         "moment": "catalog:",
         "ts-pattern": "catalog:",

@@ -44,13 +44,13 @@
         "gifenc": "catalog:"
     },
     "devDependencies": {
+        "@runcord/discord-types": "workspace:",
         "@stylistic/eslint-plugin": "catalog:",
         "@types/chrome": "catalog:",
         "@types/node": "catalog:",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
         "@types/yazl": "catalog:",
-        "@runcord/discord-types": "workspace:",
         "diff": "catalog:",
         "esbuild": "catalog:",
         "eslint-plugin-path-alias": "catalog:",

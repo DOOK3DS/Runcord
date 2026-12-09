@@ -13,7 +13,7 @@
     "options": {
         "typeAware": true
     },
-    "ignorePatterns": ["dist", "packages/runcord-types"],
+    "ignorePatterns": ["dist", "packages/runcord-types", "bench"],
     "settings": {
         "react": {
             "version": "18"

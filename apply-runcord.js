@@ -1,5 +1,11 @@
 #!/usr/bin/env node
 /*
+ * Runcord, a Discord client mod
+ * Copyright (c) 2026 RuncordDev and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
  * Instalador do Runcord para Discord Desktop.
  * Replica fielmente o mecanismo do instalador oficial (VencordInstaller):
  *   1. Renomeia resources/app.asar -> resources/_app.asar
@@ -11,8 +17,8 @@
  */
 
 const fs = require("fs");
-const path = require("path");
 const os = require("os");
+const path = require("path");
 
 const REPO_DIST = path.join(__dirname, "dist");
 // Mesmo caminho que o patcher usa por padrão:
@@ -28,9 +34,9 @@ function die(msg) { console.error("\n[ERRO] " + msg); process.exit(1); }
 
 /* ---------- Writer de ASAR mínimo (portado de app_asar.go) ---------- */
 function writeAppAsar(outFile, patcherPath) {
-    const packageJson = `{\n\t"name": "discord",\n\t"main": "index.js"\n}`;
+    const packageJson = "{\n\t\"name\": \"discord\",\n\t\"main\": \"index.js\"\n}";
     const header = { files: {} };
-    const files = header.files;
+    const { files } = header;
 
     let fileContents = "";
 
@@ -109,14 +115,18 @@ function isDiscordRunning() {
     }
 }
 
+// Arquivos que o Discord Desktop realmente carrega (ver src/main/updater/common.ts)
+const DESKTOP_FILES = ["patcher.js", "preload.js", "renderer.js", "renderer.css"];
+
 function copyDist() {
+    fs.rmSync(INSTALL_DIST, { recursive: true, force: true });
     fs.mkdirSync(INSTALL_DIST, { recursive: true });
-    for (const entry of fs.readdirSync(REPO_DIST)) {
-        // Não copiar pastas de instalador/zip
-        if (entry === "Installer") continue;
-        const src = path.join(REPO_DIST, entry);
-        const dst = path.join(INSTALL_DIST, entry);
-        fs.copyFileSync(src, dst);
+
+    for (const file of DESKTOP_FILES) {
+        for (const name of [file, file + ".map"]) {
+            const src = path.join(REPO_DIST, name);
+            if (fs.existsSync(src)) fs.copyFileSync(src, path.join(INSTALL_DIST, name));
+        }
     }
 }
 
@@ -154,7 +164,7 @@ function install() {
     writeAppAsar(appAsar, INSTALLED_PATCHER);
 
     // Verificação básica: o arquivo existe e tem tamanho coerente
-    const size = fs.statSync(appAsar).size;
+    const { size } = fs.statSync(appAsar);
     log("\n✅ Instalação concluída com sucesso!");
     log("   app.asar (" + size + " bytes) -> " + INSTALLED_PATCHER);
     log("\nAbra o Discord normalmente. Procure por 'Runcord' nas Configurações.");

@@ -11,7 +11,11 @@ export function createAndAppendStyle(id: string, target: HTMLElement) {
     return style;
 }
 
-export const classNameToSelector = (name: string, prefix = "") => name.split(" ").map(n => `.${prefix}${n}`).join("");
+export const classNameToSelector = (name: string, prefix = "") => {
+    let out = "";
+    for (const n of name.split(" ")) out += `.${prefix}${n}`;
+    return out;
+};
 
 export type ClassNameFactoryArg = string | string[] | Record<string, unknown> | false | null | undefined | 0 | "";
 
@@ -25,11 +29,30 @@ export type ClassNameFactoryArg = string | string[] | Record<string, unknown> | 
  * // => "plugin-base plugin-item plugin-editable plugin-disabled"
  */
 export const classNameFactory = (prefix: string = "") => (...args: ClassNameFactoryArg[]) => {
-    const classNames = new Set<string>();
+    // Small array instead of a Set: calls almost always pass < 8 entries, and
+    // Set + Array.from + join allocated 3 objects per call on the render path.
+    const classNames: string[] = [];
     for (const arg of args) {
-        if (arg && typeof arg === "string") classNames.add(arg);
-        else if (Array.isArray(arg)) arg.forEach(name => classNames.add(name));
-        else if (arg && typeof arg === "object") Object.entries(arg).forEach(([name, value]) => value && classNames.add(name));
+        if (arg && typeof arg === "string") {
+            if (!classNames.includes(arg)) classNames.push(arg);
+        } else if (Array.isArray(arg)) {
+            for (let i = 0; i < arg.length; i++) {
+                if (!(i in arg)) continue; // forEach skips holes; keep that behaviour
+                const name = arg[i];
+                if (!classNames.includes(name)) classNames.push(name);
+            }
+        } else if (arg && typeof arg === "object") {
+            for (const name of Object.keys(arg)) {
+                if ((arg as Record<string, unknown>)[name] && !classNames.includes(name)) classNames.push(name);
+            }
+        }
     }
-    return Array.from(classNames, name => prefix + name).join(" ");
+
+    if (!prefix) return classNames.join(" ");
+
+    let out = "";
+    for (let i = 0; i < classNames.length; i++) {
+        out += (i ? " " : "") + prefix + classNames[i];
+    }
+    return out;
 };

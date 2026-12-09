@@ -11,7 +11,12 @@ import { DevsById } from "./constants";
  * classes("one", "two") => "one two"
  */
 export function classes(...classes: Array<string | null | undefined | false>) {
-    return classes.filter(Boolean).join(" ");
+    let out = "";
+    for (const c of classes) {
+        if (!c) continue;
+        out = out ? out + " " + c : c;
+    }
+    return out;
 }
 
 /**

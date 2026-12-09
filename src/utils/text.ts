@@ -4,16 +4,53 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { isTruthy } from "./guards";
-
 // Utils for readable text transformations eg: `toTitle(fromKebab())`
 
+const isAsciiUpper = (code: number) => code >= 65 && code <= 90;
+const isAsciiLower = (code: number) => code >= 97 && code <= 122;
+
+const isAllCaps = (word: string) => {
+    if (word.length < 2) return false;
+    for (let i = 0; i < word.length; i++) {
+        if (!isAsciiUpper(word.charCodeAt(i))) return false;
+    }
+    return true;
+};
+
 // Case style to words
-export const wordsFromCamel = (text: string) =>
-    text.split(/(?=[A-Z][a-z])|(?<=[a-z])(?=[A-Z])/).map(w => /^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase());
+export const wordsFromCamel = (text: string) => {
+    const words: string[] = [];
+    let start = 0;
+    for (let i = 1; i < text.length; i++) {
+        const code = text.charCodeAt(i);
+        if (
+            (isAsciiUpper(code) && isAsciiLower(text.charCodeAt(i + 1))) ||
+            (isAsciiLower(text.charCodeAt(i - 1)) && isAsciiUpper(code))
+        ) {
+            const word = text.slice(start, i);
+            words.push(isAllCaps(word) ? word : word.toLowerCase());
+            start = i;
+        }
+    }
+
+    const word = text.slice(start);
+    words.push(isAllCaps(word) ? word : word.toLowerCase());
+    return words;
+};
 export const wordsFromSnake = (text: string) => text.toLowerCase().split("_");
 export const wordsFromKebab = (text: string) => text.toLowerCase().split("-");
-export const wordsFromPascal = (text: string) => text.split(/(?=[A-Z])/).map(w => w.toLowerCase());
+export const wordsFromPascal = (text: string) => {
+    const words: string[] = [];
+    let start = 0;
+    for (let i = 1; i < text.length; i++) {
+        if (isAsciiUpper(text.charCodeAt(i))) {
+            words.push(text.slice(start, i).toLowerCase());
+            start = i;
+        }
+    }
+    words.push(text.slice(start).toLowerCase());
+    return words;
+};
 export const wordsFromTitle = (text: string) => text.toLowerCase().split(" ");
 
 // Words to case style
@@ -93,21 +130,22 @@ export function formatDuration(ms: number, human = false) {
     const minutes = Math.floor((ms % HOUR) / MINUTE);
     const seconds = Math.floor((ms % MINUTE) / 1000);
 
-    const pad = (n: number) => human ? n : n.toString().padStart(2, "0");
-    const unit = (s: string) => human ? s : "";
-
     const showDays = days !== 0;
     const showHours = showDays || hours !== 0;
     const showMinutes = showHours || minutes !== 0 || !human;
 
-    const duration = [
-        showHours && `${pad(hours)}${unit("h")}`,
-        showMinutes && `${pad(minutes)}${unit("m")}`,
-        `${pad(seconds)}${unit("s")}`
-    ].filter(isTruthy).join(human ? " " : ":");
+    let duration = "";
+    if (human) {
+        if (showHours) duration += hours + "h ";
+        if (showMinutes) duration += minutes + "m ";
+        duration += seconds + "s";
+    } else {
+        if (showHours) duration += hours.toString().padStart(2, "0") + ":";
+        if (showMinutes) duration += minutes.toString().padStart(2, "0") + ":";
+        duration += seconds.toString().padStart(2, "0");
+    }
 
-    const prefix = showDays ? `${days}d ` : "";
-    return prefix + duration;
+    return (showDays ? `${days}d ` : "") + duration;
 }
 
 /**
