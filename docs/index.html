@@ -400,21 +400,21 @@
                     <div class="platform-name">Windows</div>
                     <div class="platform-desc">Auto-installer for Discord Desktop</div>
                 </div>
-                <a href="#" class="btn-download" id="dl-windows">Download</a>
+                <a href="https://github.com/DOOK3DS/Runcord/releases/latest/download/RuncordInstaller-windows.exe" class="btn-download" id="dl-windows">Download</a>
             </div>
             <div class="download-item">
                 <div>
                     <div class="platform-name">macOS</div>
                     <div class="platform-desc">Auto-installer for Discord Desktop</div>
                 </div>
-                <a href="#" class="btn-download" id="dl-macos">Download</a>
+                <a href="https://github.com/DOOK3DS/Runcord/releases/latest/download/RuncordInstaller-macos" class="btn-download" id="dl-macos">Download</a>
             </div>
             <div class="download-item">
                 <div>
                     <div class="platform-name">Linux</div>
                     <div class="platform-desc">Auto-installer for Discord Desktop</div>
                 </div>
-                <a href="#" class="btn-download" id="dl-linux">Download</a>
+                <a href="https://github.com/DOOK3DS/Runcord/releases/latest/download/RuncordInstaller-linux" class="btn-download" id="dl-linux">Download</a>
             </div>
             <div class="download-item">
                 <div>
@@ -447,22 +447,34 @@
     </div>
 
     <script>
-        document.getElementById('dl-windows')?.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Download would redirect to GitHub Releases');
-        });
-        document.getElementById('dl-macos')?.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Download would redirect to GitHub Releases');
-        });
-        document.getElementById('dl-linux')?.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Download would redirect to GitHub Releases');
-        });
-        document.getElementById('dl-browser')?.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Browser extension coming soon!');
-        });
+        var dlWindows = document.getElementById('dl-windows');
+        if (dlWindows) {
+            dlWindows.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'https://github.com/DOOK3DS/Runcord/releases/latest';
+            });
+        }
+        var dlMacos = document.getElementById('dl-macos');
+        if (dlMacos) {
+            dlMacos.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'https://github.com/DOOK3DS/Runcord/releases/latest';
+            });
+        }
+        var dlLinux = document.getElementById('dl-linux');
+        if (dlLinux) {
+            dlLinux.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'https://github.com/DOOK3DS/Runcord/releases/latest';
+            });
+        }
+        var dlBrowser = document.getElementById('dl-browser');
+        if (dlBrowser) {
+            dlBrowser.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open('https://runcord.dev/download', '_blank');
+            });
+        }
     </script>
 </body>
 </html>
